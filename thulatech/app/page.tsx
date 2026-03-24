@@ -1,6 +1,11 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Home() {
+  const [showAbout, setShowAbout] = useState(false);
+
   const services = [
     "Website Design and Development",
     "Consultation and Digital Strategy",
@@ -15,7 +20,7 @@ export default function Home() {
           <div className="flex items-center gap-3 rounded-2xl bg-white/30 px-3 py-2 backdrop-blur-sm">
             <Image
               src="/thula-funds-logo.png"
-              alt="Thula Funds logo"
+              alt="Thula Tech logo"
               width={56}
               height={56}
               className="h-14 w-14 rounded-full object-cover"
@@ -25,10 +30,29 @@ export default function Home() {
               THULA TECH
             </span>
           </div>
-          <div className="rounded-full bg-[#f45db7] px-5 py-2 text-sm font-semibold tracking-[0.2em] text-[#1f1d4f]">
-            ABOUT US
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowAbout((prev) => !prev)}
+            className="rounded-full bg-[#f45db7] px-5 py-2 text-sm font-semibold tracking-[0.2em] text-[#1f1d4f] transition hover:bg-[#ff7bc7]"
+          >
+            {showAbout ? "CLOSE" : "ABOUT US"}
+          </button>
         </header>
+
+        {showAbout && (
+          <section className="rounded-3xl bg-white/30 p-5 text-base leading-relaxed text-[#1f1d4f] backdrop-blur-sm sm:p-7 sm:text-lg">
+            <p>
+              At Thula Tech, we blend creativity with technology to build
+              meaningful digital experiences.
+            </p>
+            <p className="mt-4">
+              We design and develop modern web and mobile solutions that are
+              not only functional, but intuitive and beautiful. Our goal is to
+              help individuals and businesses bring their ideas to life through
+              clean, innovative, and reliable technology.
+            </p>
+          </section>
+        )}
 
         <section className="grid items-start gap-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-8">
